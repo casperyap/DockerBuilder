@@ -1,0 +1,17 @@
+.git
+.gitignore
+.docker-codex
+.docker-empty
+*.tar
+*.tar.gz
+*.tar.xz
+*.zip
+*.mp4
+*.mkv
+*.mov
+*.avi
+tmp/
+temp/
+build/
+dist/
+__pycache__/
