@@ -23,14 +23,14 @@ docker run --rm ubi10-python312-ffmpeg:8.1.1 sh -lc "cat /etc/redhat-release && 
 
 ## Test the video frame tool
 
-This repository includes a short WMV test video in `sample/` and writes converted MP4 files to `sample-output/`.
+This repository includes a short WMV test video in `sample-input/` and writes converted MP4 files to `sample-output/`.
 
 ```bash
 docker run --rm \
-  -v "$PWD/sample:/sample:ro" \
+  -v "$PWD/sample-input:/sample-input:ro" \
   -v "$PWD/sample-output:/sample-output" \
   ubi10-video-frame-tool:8.1.1 \
-  /sample/wmv_5s_sample_file_323KB.wmv \
+  /sample-input/sample/wmv_5s_sample_file_323KB.wmv \
   /sample-output \
   --fps 30
 ```
