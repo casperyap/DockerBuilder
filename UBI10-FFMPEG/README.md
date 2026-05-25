@@ -45,6 +45,19 @@ The script reports:
 
 Use `--fail-on-mismatch` when the command should return a non-zero exit code if the declared frame count differs from the decoded frame count.
 
+## Test compiled FFmpeg codecs
+
+After rebuilding all three images, run the built-in codec self-tests:
+
+```bash
+docker run --rm \
+  -v "$PWD/sample-output:/sample-output" \
+  ubi10-video-frame-tool:8.1.1 \
+  --self-test-codecs /sample-output/codec-tests
+```
+
+The self-test checks `ffmpeg -buildconf`, encoders, decoders, filters, hardware accelerator registration, and shared-library linkage. It also generates small test outputs for H.264, H.265, OpenH264, VP9, AV1, MP3, Opus, Vorbis, WebP, JPEG XL, SVG rendering through librsvg, and ASS subtitle rendering through libass/font libraries.
+
 ## Notes
 
-The FFmpeg build is source-built and enables GPL components and OpenSSL support. This image is intended for internal use and should receive a licensing review before external redistribution.
+The FFmpeg build is source-built and enables GPL components, OpenSSL support, and codec/media libraries that may carry additional redistribution or patent considerations. This image is intended for internal use and should receive a licensing review before external redistribution.
